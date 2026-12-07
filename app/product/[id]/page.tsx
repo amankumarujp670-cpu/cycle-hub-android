@@ -13,7 +13,7 @@ export default function ProductPage(){
  useEffect(()=>{
   let live=true;
   async function load(){
-   if(!supabase||!slug||/^\\d+$/.test(slug))return;
+   if(!supabase||!slug||/^\d+$/.test(slug))return;
    const {data,error}=await supabase.from("products").select("id,name,brand,model_code,description,mrp,sale_price,stock_qty,is_active,categories(name),product_images(storage_path,sort_order)").eq("id",slug).eq("is_active",true).maybeSingle();
    if(error||!data||!live)return;
    const image=data.product_images?.length?supabase.storage.from("product-images").getPublicUrl(data.product_images.sort((a:any,b:any)=>a.sort_order-b.sort_order)[0].storage_path).data.publicUrl:"";
