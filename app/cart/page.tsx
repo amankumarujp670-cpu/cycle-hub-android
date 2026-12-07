@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {money,products} from "@/lib/store";
 
-type CartLine={id:number;qty:number};
+type CartLine={id:number|string;qty:number;product?:any};
 export default function Cart(){
  const [cart,setCart]=useState<CartLine[]>([]);
  const [delivery,setDelivery]=useState("local");
@@ -14,7 +14,7 @@ export default function Cart(){
  const [phone,setPhone]=useState("");
  const [address,setAddress]=useState("");
  useEffect(()=>{try{setCart(JSON.parse(localStorage.getItem("cyclehub-cart")||"[]"))}catch{}},[]);
- const lines=useMemo(()=>cart.map(line=>({...line,product:products.find(p=>p.id===line.id)})).filter(x=>x.product),[cart]);
+ const lines=useMemo(()=>cart.map(line=>({...line,product:line.product||products.find(p=>String(p.id)===String(line.id))})).filter(x=>x.product),[cart]);
  const total=lines.reduce((sum,line)=>sum+(line.product?.price||0)*line.qty,0);
  function save(next:CartLine[]){setCart(next);localStorage.setItem("cyclehub-cart",JSON.stringify(next))}
  function order(){
