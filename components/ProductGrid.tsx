@@ -14,7 +14,7 @@ export default function ProductGrid({category,limit}:{category?:string;limit?:nu
    const {data,error}=await query;
    if(error||!data?.length||!live)return;
    const mapped=data.map((row:any)=>({
-    id:row.id,name:row.name,type:row.categories?.name||"Bicycle",
+    id:row.id,name:row.name,type:row.categories?.[0]?.name||"Bicycle",
     price:Number(row.sale_price||row.mrp||0),mrp:Number(row.mrp||0),
     tag:row.is_featured?"FEATURED":Number(row.stock_qty||0)>0?"IN STOCK":"CHECK AVAILABILITY",
     img:row.product_images?.length?supabase.storage.from("product-images").getPublicUrl(row.product_images.sort((a:any,b:any)=>a.sort_order-b.sort_order)[0].storage_path).data.publicUrl:"",
