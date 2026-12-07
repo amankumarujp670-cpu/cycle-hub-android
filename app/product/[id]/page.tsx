@@ -17,7 +17,7 @@ export default function ProductPage(){
    const {data,error}=await supabase.from("products").select("id,name,brand,model_code,description,mrp,sale_price,stock_qty,is_active,categories(name),product_images(storage_path,sort_order)").eq("id",slug).eq("is_active",true).maybeSingle();
    if(error||!data||!live)return;
    const image=data.product_images?.length?supabase.storage.from("product-images").getPublicUrl(data.product_images.sort((a:any,b:any)=>a.sort_order-b.sort_order)[0].storage_path).data.publicUrl:"";
-   setProduct({id:data.id,name:data.name,type:data.categories?.name||"Bicycle",price:Number(data.sale_price||data.mrp||0),mrp:Number(data.mrp||0),tag:Number(data.stock_qty||0)>0?"IN STOCK":"CHECK AVAILABILITY",img:image,desc:data.description||""});
+   setProduct({id:data.id,name:data.name,type:data.categories?.[0]?.name||"Bicycle",price:Number(data.sale_price||data.mrp||0),mrp:Number(data.mrp||0),tag:Number(data.stock_qty||0)>0?"IN STOCK":"CHECK AVAILABILITY",img:image,desc:data.description||""});
   }
   load();return()=>{live=false};
  },[slug]);
