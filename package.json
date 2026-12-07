@@ -8,7 +8,8 @@
     "start": "next start",
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android",
-    "android:prepare": "npx cap sync android"
+    "android:prepare": "npx cap sync android",
+    "android:verify": "npx cap doctor"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
