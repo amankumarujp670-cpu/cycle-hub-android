@@ -37,7 +37,8 @@ export default function CatalogBrowser() {
         setLoading(false);
         return;
       }
-      const { data, error: queryError } = await supabase
+      const client = supabase;
+      const { data, error: queryError } = await client
         .from("products")
         .select("id,name,brand,model_code,description,mrp,sale_price,stock_qty,is_active,is_featured,categories(name),product_images(storage_path,sort_order)")
         .eq("is_active", true)
@@ -56,7 +57,7 @@ export default function CatalogBrowser() {
         );
         const imagePath = images[0]?.storage_path;
         const image = imagePath
-          ? supabase.storage.from("product-images").getPublicUrl(imagePath).data.publicUrl
+          ? client.storage.from("product-images").getPublicUrl(imagePath).data.publicUrl
           : "";
         return {
           id: row.id,
