@@ -2,7 +2,7 @@
 import Link from "next/link";
 import {useState} from "react";
 
-const links=[["Home","/"],["MTB","/category/mtb"],["Road","/category/road"],["Kids","/category/kids"],["Ladies","/category/ladies"],["Hybrid","/category/hybrid"],["Offers","/offers"],["My Orders","/orders"],["Account","/account"],["About","/about"],["Contact","/contact"]];
+const links=[["Home","/"],["Catalog","/catalog"],["MTB","/category/mtb"],["Road","/category/road"],["Kids","/category/kids"],["Ladies","/category/ladies"],["Offers","/offers"],["My Orders","/orders"],["Account","/account"],["About","/about"],["Contact","/contact"]];
 export default function Header(){
  const [open,setOpen]=useState(false);
  return <>
